@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bristi tea garden (demo)</title>
+  <meta name="description" content="Follow one tea leaf for 28 hours, from a hillside at dawn to a glass of tea in the rain.">
+  <!-- A made-up tea garden, so search engines are asked not to list it -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b2b26">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b2b26'/%3E%3Cpath d='M16 3c9 8 9 18 0 26C7 21 7 11 16 3Z' fill='%23a4d64a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#brew">Skip the story</a>
+  <header class="top">
+    <a class="brand" href="#h0" aria-label="Bristi, back to the start"><b lang="bn">বৃষ্টি</b> <span>Bristi</span></a>
+    <p class="read" aria-hidden="true"><b id="clock">06:00</b> <span id="day">Day one</span> <i id="water">77% water</i></p>
+    <nav aria-label="Main"><a href="#brew">Brew</a><a href="#teas">Teas</a><a class="btn" href="#parcel">Parcel <span id="count">0</span></a></nav>
+  </header>
+
+  <main>
+    <div class="story" id="story">
+      <canvas id="stage" role="img" aria-label="A tea shoot falls from a hillside at dawn, past a tea factory at night and glowing embers, into hot tea, where it opens again"></canvas>
+      <div class="steps">
+        <section id="h0"><div>
+          <h1>Follow one leaf for 28 hours</h1>
+          <p>It is six in the morning on a hill in Sylhet. By ten tomorrow this leaf will be tea.</p>
+          <a class="btn big" href="#h1">Pick it</a>
+        </div></section>
+        <section id="h1"><div>
+          <h2>Two leaves and a bud</h2>
+          <p>Only the soft tip of the branch is picked. Everything below it is too tough, and stays on the bush to feed the next one.</p>
+        </div></section>
+        <section id="h2" class="right"><div>
+          <h2>Left alone all night</h2>
+          <p>Spread thin over moving air, the leaf goes limp. It loses water until it can bend without snapping.</p>
+        </div></section>
+        <section id="h3"><div>
+          <h2>Twisted till it bruises</h2>
+          <p>A heavy brass drum rolls the leaf in circles. The cells break open and the juice coats the outside.</p>
+        </div></section>
+        <section id="h4" class="right"><div>
+          <h2>Air turns it copper</h2>
+          <p>Nothing is added. The juice meets the air, the way a cut apple does, and the green goes brown in a couple of hours.</p>
+        </div></section>
+        <section id="h5"><div>
+          <h2>Twenty minutes of heat</h2>
+          <p>Hot, dry air stops the change at the right moment. What is left is black, brittle and almost free of water.</p>
+        </div></section>
+        <section id="h6"><div>
+          <h2>And it opens again</h2>
+          <p>Ten o’clock, and raining. In hot water the leaf unrolls into nearly the shape it had on the hill.</p>
+          <a class="btn big" href="#brew">Brew a glass</a>
+        </div></section>
+      </div>
+      <nav class="hours" aria-label="Hours of the story" id="hours"></nav>
+    </div>
+
+    <section class="brew" id="brew">
+      <canvas id="glass" role="img" aria-label="A glass of tea on a dark table"></canvas>
+      <div class="controls">
+        <h2>How long do you leave it?</h2>
+        <p class="mins"><output id="mins" for="steep">3 min</output></p>
+        <label for="steep">Minutes in the water</label>
+        <input type="range" id="steep" min="0" max="8" step="0.5" value="3">
+        <p id="verdict" aria-live="polite"></p>
+        <label class="milk" for="milk"><input type="checkbox" id="milk"> Add milk</label>
+      </div>
+    </section>
+
+    <section class="weight">
+      <h2>It takes about four and a half kilos of leaf to make one kilo of tea</h2>
+      <div class="scale" id="scale"></div>
+      <p>Each picture is half a kilo. Most of the difference is water, and it leaves in the night and in the dryer.</p>
+    </section>
+
+    <section class="teas" id="teas">
+      <h2>One hill, four harvests</h2>
+      <p>The same bushes taste different every season. Prices are for 100 g.</p>
+      <ul id="tins"></ul>
+    </section>
+
+    <section class="parcel" id="parcel">
+      <div><h2>Your parcel</h2><p id="ship" aria-live="polite"></p></div>
+      <div><ul id="lines"></ul><p class="total"><span>Total</span> <b id="total">$0</b></p>
+      <button class="btn big" id="send" type="button">Send the parcel</button><p id="sent" role="status"></p></div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="big-name" lang="bn" aria-hidden="true">বৃষ্টি</p>
+    <div>
+      <p>Bristi means rain. The garden, the teas and the prices are made up: this is a personal demo by Shoron, not client work, built with AI help. </p>
+      <p class="credits">Photographs from Unsplash: <span id="credits"></span></p>
+      <p><a class="btn" href="https://thecodude.com/">Visit our site</a> <a href="#h0">Back to six in the morning</a></p>
+    </div>
+  </footer>
+  <script src="scene.js"></script>
+  <script src="shop.js"></script>
+</body>
+</html>
